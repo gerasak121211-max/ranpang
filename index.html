@@ -1,0 +1,300 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ระบบขายออนไลน์</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;700&display=swap');
+:root{--navy:#4a1269;--blue:#c4164f;--sky:#f8f0fa;--line:#e5cdea;--ink:#2a1233}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.6 "Sarabun","Noto Sans Thai",system-ui,sans-serif;background:var(--sky);color:var(--ink)}
+h1,h2{color:var(--navy);margin:.2em 0 .6em}
+input,select,button{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit;max-width:100%}
+button{background:var(--blue);border-color:var(--blue);color:#fff;cursor:pointer}
+button.alt{background:#fff;color:var(--blue)}
+label{display:block;margin-bottom:12px}label input,label select{display:block;width:100%}
+#login{max-width:360px;margin:12vh auto;background:#fff;padding:28px;border-top:6px solid var(--navy);border-radius:12px}#login button{width:100%}
+#shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+nav{background:var(--navy);padding:16px;display:flex;flex-direction:column;gap:4px}
+nav button{background:none;border:0;text-align:left;white-space:nowrap}nav button.on{background:#fff;color:var(--navy);font-weight:700}
+main{padding:24px}
+.stats{display:flex;flex-wrap:wrap;background:var(--blue);color:#fff;border-radius:12px;margin-bottom:20px}
+.stats div{flex:1 1 160px;padding:16px 20px}.stats b{display:block;font-size:1.7rem}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--navy)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.chart i{display:block;height:14px;background:var(--blue);border-radius:4px}
+.pos{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.items button{text-align:left;background:#fff;color:var(--ink);border-color:var(--line)}
+.total{font-size:2rem;color:var(--navy);font-weight:700}
+dialog{border:0;border-radius:12px;width:min(420px,92vw);padding:20px}dialog::backdrop{background:#4a126999}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:8px}#toast:empty{display:none}
+@media(max-width:760px){#shell{display:block}nav{position:fixed;bottom:0;left:0;right:0;flex-direction:row;overflow-x:auto;padding:8px;z-index:2}main{padding:14px 14px 90px}.pos{grid-template-columns:1fr}}
+
+.stats{background:linear-gradient(100deg,#6d1b96,#c4164f)}body{font-family:Anuphan,"Noto Sans Thai",system-ui,sans-serif;background:#f8f0fa}
+:root{--grad:linear-gradient(135deg,#4a1269,#8a1c86 50%,#d11a4a)}
+h1{font-size:1.8rem}
+button{border:0;background:linear-gradient(100deg,#7b1fa2,#d11a4a);font-weight:500;transition:filter .15s}button:hover{filter:brightness(1.12)}button:disabled{opacity:.45;cursor:default}
+button.alt{border:1px solid var(--line);color:#8a1c86;background:#fff}
+input,select{border-radius:10px}:focus-visible{outline:3px solid #d11a4a80;outline-offset:2px}
+#login{max-width:none;margin:0;padding:20px;border:0;border-radius:0;min-height:100vh;display:grid;place-items:center;background:var(--grad)}
+.card{width:min(380px,100%);background:#fff;padding:32px;border-radius:24px;box-shadow:0 24px 60px #20003555}
+.card h1{margin:0}.card p{margin:0 0 20px;opacity:.7}.card button{width:100%;padding:12px}
+nav{background:var(--grad);position:sticky;top:0;height:100vh}
+nav button{display:flex;gap:10px;align-items:center;background:none;border-radius:10px}nav button.on{background:#fff;color:#8a1c86}
+nav svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#out{margin-top:auto;border:1px solid #ffffff66}
+main{padding:28px;width:100%;max-width:1200px}
+.stats{background:none;gap:14px;color:#fff}.stats div{border-radius:18px;background:var(--grad)}.stats div:nth-child(2){background:#c4164f}.stats div:nth-child(3){background:#7b1fa2}.stats div:nth-child(4){background:#4a1269}
+.panel{border:0;border-radius:18px;box-shadow:0 6px 24px #4a126912}
+th{font-weight:500;background:#f8f0fa}tr:hover td{background:#fdf8fe}
+.chart i{background:linear-gradient(90deg,#7b1fa2,#d11a4a)}
+.items button{border:1px solid var(--line);border-top:5px solid #a81c74;border-radius:14px;background:#fff;padding:14px}.items b{color:#c4164f;font-size:1.2rem}
+dialog{border-radius:20px}
+@media(max-width:760px){nav{position:fixed;top:auto;height:auto}nav button{flex-direction:column;gap:2px;font-size:.75rem;padding:6px 10px}#out{margin:0;border:0}main{padding:14px 14px 100px}}
+</style></head><body>
+<form id="login"><div class="card"><h1>ระบบขายออนไลน์</h1><p>เข้าสู่ระบบเพื่อจัดการร้าน</p>
+<label>ชื่อผู้ใช้<input id="user" required autocomplete="username"></label>
+<label>รหัสผ่าน<input id="pass" type="password" required autocomplete="current-password"></label>
+<button>เข้าสู่ระบบ</button></div></form>
+<div id="shell" hidden><nav id="nav"></nav><main id="view"></main></div>
+<dialog id="dialog"></dialog><div id="toast" role="status"></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const baht = n => Number(n).toLocaleString('th-TH', { style: 'currency', currency: 'THB' });
+function toast(msg) { $('#toast').textContent = msg; clearTimeout(toast.t); toast.t = setTimeout(() => $('#toast').textContent = '', 3000); }
+const session = { role: 'admin' };
+// ฐานข้อมูลในเบราว์เซอร์ (localStorage)
+const KEY = 'shop-db';
+const sample = () => ({ next: 10, categories: [{ id: 1, name: 'เครื่องดื่ม' }],
+  products: [{ id: 2, sku: 'D001', name: 'น้ำดื่ม', category_id: 1, price: 10, stock: 50 }, { id: 3, sku: 'D002', name: 'กาแฟเย็น', category_id: 1, price: 45, stock: 20 }],
+  members: [], sales: [] });
+let db = sample(), locked = false;
+try { const s = localStorage.getItem(KEY); if (s) db = JSON.parse(s); } catch { locked = true; }
+function save() {
+  try { if (locked) throw 0; localStorage.setItem(KEY, JSON.stringify(db)); }
+  catch { setTimeout(() => toast('เบราว์เซอร์บันทึกข้อมูลไม่ได้ กรุณาสำรองข้อมูล'), 100); }
+}
+const fail = m => { throw new Error(m); };
+const day = t => new Date(t + 7 * 3600000).toISOString().slice(0, 10);
+const sum = list => list.reduce((s, b) => s + Math.round(b.total * 100), 0) / 100;
+const daily = list => [...new Set(list.map(b => day(b.at)))].sort().map(d => { const x = list.filter(b => day(b.at) === d); return { day: d, bills: x.length, total: sum(x) }; });
+
+async function api(url, method = 'GET', body) {
+  const [path, query] = url.split('?'), [, name, id, action] = path.split('/');
+  const live = db.sales.filter(b => !b.voided), now = day(Date.now());
+  const member = i => db.members.find(m => m.id === i);
+  if (name === 'dashboard') {
+    const pack = x => ({ bills: x.length, total: sum(x) });
+    return { today: pack(live.filter(b => day(b.at) === now)), month: pack(live.filter(b => day(b.at).slice(0, 7) === now.slice(0, 7))),
+      products: db.products.filter(p => !p.deleted).length, members: db.members.filter(m => !m.deleted).length,
+      low: db.products.filter(p => !p.deleted && p.stock <= 5), week: daily(live.filter(b => day(b.at) > day(Date.now() - 7 * 86400000))) };
+  }
+  if (name === 'report') {
+    const q = new URLSearchParams(query), inRange = b => day(b.at) >= q.get('from') && day(b.at) <= q.get('to');
+    const list = live.filter(inRange), top = {};
+    list.flatMap(b => b.items).forEach(i => { const t = top[i.id] ||= { name: i.name, qty: 0, total: 0 }; t.qty += i.qty; t.total = sum([t, { total: i.price * i.qty }]); });
+    return { daily: daily(list), top: Object.values(top).sort((a, b) => b.qty - a.qty).slice(0, 10),
+      bills: db.sales.filter(inRange).reverse().slice(0, 200).map(b => ({ ...b, time: new Date(b.at).toLocaleString('th-TH'), member: member(b.member_id)?.name })) };
+  }
+  if (name === 'sales' && action === 'void') {
+    const b = db.sales.find(x => x.id === +id && !x.voided) || fail('ไม่พบบิล');
+    b.voided = true;
+    b.items.forEach(i => { const p = db.products.find(x => x.id === i.id); if (p) p.stock += i.qty; });
+    const m = member(b.member_id); if (m) m.points = Math.max(0, m.points - Math.floor(b.total / 100));
+    save(); return {};
+  }
+  if (name === 'sales') {
+    if (!body.items.length) fail('ยังไม่มีสินค้าในบิล');
+    const lines = body.items.map(({ product_id, qty }) => {
+      const p = db.products.find(x => x.id === product_id && !x.deleted) || fail('ไม่พบสินค้า');
+      if (p.stock < qty) fail(p.name + ' มีไม่พอ');
+      return { p, id: p.id, name: p.name, price: p.price, qty };
+    });
+    lines.forEach(l => l.p.stock -= l.qty);
+    const total = sum(lines.map(l => ({ total: l.price * l.qty })));
+    const bill = { id: db.next++, at: Date.now(), member_id: +body.member_id || null, total, items: lines.map(({ p, ...l }) => l) };
+    db.sales.push(bill);
+    const m = member(bill.member_id); if (m) m.points += Math.floor(total / 100);
+    save(); return bill;
+  }
+  const rows = db[name];
+  if (method === 'GET') return rows.filter(r => !r.deleted).map(r => ({ ...r, category: db.categories.find(c => c.id === r.category_id)?.name }));
+  if (method === 'DELETE') {
+    if (name === 'categories') { db[name] = rows.filter(r => r.id !== +id); db.products.forEach(p => { if (p.category_id === +id) p.category_id = null; }); }
+    else rows.find(r => r.id === +id).deleted = true;
+  } else {
+    const data = { ...body };
+    for (const k in data) data[k] = data[k].trim();
+    if ('price' in data) Object.assign(data, { price: Math.round(data.price * 100) / 100, stock: Math.floor(+data.stock), category_id: +data.category_id || null });
+    const unique = { products: 'sku', categories: 'name', members: 'phone' }[name];
+    if (rows.some(r => !r.deleted && r.id !== +id && r[unique] === data[unique])) fail('ข้อมูลซ้ำ');
+    if (id) Object.assign(rows.find(r => r.id === +id), data);
+    else rows.push({ ...data, id: db.next++, ...(name === 'members' && { points: 0 }) });
+  }
+  save(); return {};
+}
+
+const view = $('#view');
+const isAdmin = () => session.role === 'admin';
+const table = (heads, rows) => rows.length
+  ? `<table><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`
+  : '<p>ยังไม่มีข้อมูล</p>';
+const chart = rows => table(['วันที่', 'ยอดขาย', ''], rows.map(r => [r.day, baht(r.total),
+  `<div class="chart" style="width:200px"><i style="width:${r.total / Math.max(1, ...rows.map(x => x.total)) * 100}%"></i></div>`]));
+
+async function dashboard() {
+  const d = await api('/dashboard');
+  view.innerHTML = `<h1>Dashboard</h1><div class="stats">
+  <div>ยอดขายวันนี้<b>${baht(d.today.total)}</b>${d.today.bills} บิล</div><div>ยอดขายเดือนนี้<b>${baht(d.month.total)}</b>${d.month.bills} บิล</div>
+  <div>สินค้า<b>${d.products}</b>รายการ</div><div>สมาชิก<b>${d.members}</b>คน</div></div>
+  <div class="panel"><h2>7 วันล่าสุด</h2>${chart(d.week)}</div>
+  <div class="panel"><h2>สินค้าใกล้หมด</h2>${table(['สินค้า', 'คงเหลือ'], d.low.map(p => [esc(p.name), p.stock]))}</div>`;
+}
+
+// หน้าจัดการข้อมูลใช้ตัวสร้างเดียวกัน: [ชื่อช่อง, ป้าย, ชนิด]
+const pages = {
+  products: ['สินค้า', [['sku', 'รหัส'], ['name', 'ชื่อ'], ['category_id', 'หมวดหมู่', 'category'], ['price', 'ราคา', 'number'], ['stock', 'คงเหลือ', 'number']]],
+  categories: ['หมวดหมู่', [['name', 'ชื่อหมวดหมู่']]],
+  members: ['สมาชิก', [['name', 'ชื่อ'], ['phone', 'เบอร์โทร', 'tel'], ['email', 'อีเมล', 'email']]],
+  users: ['ผู้ใช้ระบบ', [['username', 'ชื่อผู้ใช้'], ['password', 'รหัสผ่าน (8 ตัวขึ้นไป)', 'password'], ['role', 'สิทธิ์', 'role']]],
+};
+async function crud(key, search = '') {
+  const [title, fields] = pages[key];
+  const rows = await api('/' + key);
+  const cats = key === 'products' ? await api('/categories') : [];
+  const shown = fields.filter(f => f[2] !== 'password');
+  const canAdd = isAdmin() || key === 'members';
+  view.innerHTML = `<h1>${title}</h1><div class="bar"><input id="q" placeholder="ค้นหา">${canAdd ? '<button id="add">เพิ่ม' + title + '</button>' : ''}</div><div class="panel" id="list"></div>`;
+  const draw = () => {
+    const list = rows.filter(r => Object.values(r).join(' ').toLowerCase().includes($('#q').value.toLowerCase()));
+    $('#list').innerHTML = table([...shown.map(f => f[1]), ...(key === 'members' ? ['แต้ม'] : []), ''], list.map(r => [
+      ...shown.map(f => esc(f[0] === 'category_id' ? r.category : r[f[0]])), ...(key === 'members' ? [r.points] : []),
+      isAdmin() ? `${key !== 'users' ? `<button class="alt" data-edit="${r.id}">แก้ไข</button> ` : ''}<button class="alt" data-del="${r.id}">ลบ</button>` : '']));
+  };
+  const open = (row = {}) => {
+    const input = ([n, label, type = 'text']) => {
+      const opts = type === 'category' ? [['', 'ไม่ระบุ'], ...cats.map(c => [c.id, c.name])] : type === 'role' ? [['staff', 'พนักงาน'], ['admin', 'ผู้ดูแล']] : null;
+      return `<label>${label}${opts ? `<select name="${n}">${opts.map(([v, t]) => `<option value="${v}" ${v == row[n] ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`
+        : `<input name="${n}" type="${type}" ${type === 'number' ? 'min="0" step="' + (n === 'price' ? '0.01' : '1') + '"' : ''} value="${esc(row[n])}" ${n === 'email' ? '' : 'required'}>`}</label>`;
+    };
+    $('#dialog').innerHTML = `<form><h2>${row.id ? 'แก้ไข' : 'เพิ่ม'}${title}</h2>${fields.map(input).join('')}<button>บันทึก</button> <button type="button" class="alt" id="close">ยกเลิก</button></form>`;
+    $('#close').onclick = () => $('#dialog').close();
+    $('#dialog form').onsubmit = async e => {
+      e.preventDefault();
+      await api(`/${key}${row.id ? '/' + row.id : ''}`, row.id ? 'PUT' : 'POST', Object.fromEntries(new FormData(e.target)));
+      $('#dialog').close(); toast('บันทึกแล้ว'); crud(key);
+    };
+    $('#dialog').showModal();
+  };
+  $('#q').oninput = draw; draw();
+  if (canAdd) $('#add').onclick = () => open();
+  $('#list').onclick = async e => {
+    const { edit, del } = e.target.dataset;
+    if (edit) open(rows.find(r => r.id == edit));
+    if (del && confirm('ยืนยันการลบ?')) { await api(`/${key}/${del}`, 'DELETE'); toast('ลบแล้ว'); crud(key); }
+  };
+}
+
+const cart = new Map();
+async function sell() {
+  const [products, members] = await Promise.all([api('/products'), api('/members')]);
+  view.innerHTML = `<h1>บันทึกการขาย</h1><div class="pos"><div><div class="bar"><input id="q" placeholder="ค้นหาชื่อหรือรหัสสินค้า"></div><div class="items" id="items"></div></div>
+  <div class="panel"><h2>บิลปัจจุบัน</h2><div id="cart"></div><label>สมาชิก<select id="member"><option value="">ลูกค้าทั่วไป</option>${members.map(m => `<option value="${m.id}">${esc(m.name)} ${esc(m.phone)}</option>`).join('')}</select></label><button id="pay">บันทึกการขาย</button></div></div>`;
+  const items = () => $('#items').innerHTML = products.filter(p => (p.name + p.sku).toLowerCase().includes($('#q').value.toLowerCase()))
+    .map(p => `<button data-id="${p.id}" ${p.stock ? '' : 'disabled'}>${esc(p.name)}<br><b>${baht(p.price)}</b><br>เหลือ ${p.stock}</button>`).join('') || '<p>ไม่พบสินค้า เพิ่มได้ที่เมนูสินค้า</p>';
+  const bill = () => {
+    let total = 0;
+    const rows = [...cart].map(([id, qty]) => {
+      const p = products.find(x => x.id === id);
+      if (!p) { cart.delete(id); return null; }
+      total += Math.round(p.price * 100) * qty;
+      return [esc(p.name), `<button class="alt" data-id="${id}" data-n="-1">−</button> ${qty} <button class="alt" data-id="${id}" data-n="1">+</button>`, baht(p.price * qty)];
+    }).filter(Boolean);
+    $('#cart').innerHTML = table(['สินค้า', 'จำนวน', 'รวม'], rows) + `<p class="total">${baht(total / 100)}</p>`;
+  };
+  const change = e => {
+    const b = e.target.closest('[data-id]'); if (!b) return;
+    const id = +b.dataset.id, p = products.find(x => x.id === id);
+    const qty = Math.min(p.stock, (cart.get(id) || 0) + +(b.dataset.n || 1));
+    qty > 0 ? cart.set(id, qty) : cart.delete(id); bill();
+  };
+  $('#items').onclick = $('#cart').onclick = change;
+  $('#q').oninput = items; items(); bill();
+  $('#pay').onclick = async e => {
+    e.target.disabled = true;
+    try {
+      const r = await api('/sales', 'POST', { member_id: $('#member').value, items: [...cart].map(([product_id, qty]) => ({ product_id, qty })) });
+      cart.clear(); toast(`บิล #${r.id} ยอด ${baht(r.total)}`); sell();
+    } finally { e.target.disabled = false; }
+  };
+}
+
+const thaiDay = () => new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
+async function report(from = thaiDay().slice(0, 8) + '01', to = thaiDay()) {
+  const d = await api(`/report?from=${from}&to=${to}`);
+  view.innerHTML = `<h1>รายงานยอดขาย</h1><div class="bar"><input type="date" id="from" value="${from}"> ถึง <input type="date" id="to" value="${to}"><button id="go">ดูรายงาน</button><button class="alt" id="csv">ดาวน์โหลด CSV</button></div>
+  <div class="stats"><div>ยอดขายรวม<b>${baht(d.daily.reduce((s, r) => s + r.total, 0))}</b></div><div>จำนวนบิล<b>${d.daily.reduce((s, r) => s + r.bills, 0)}</b></div></div>
+  <div class="panel"><h2>รายวัน</h2>${chart(d.daily)}</div>
+  <div class="panel"><h2>สินค้าขายดี</h2>${table(['สินค้า', 'จำนวน', 'ยอดขาย'], d.top.map(r => [esc(r.name), r.qty, baht(r.total)]))}</div>
+  <div class="panel" id="bills"><h2>บิล (ล่าสุด 200 รายการ)</h2>${table(['เลขที่', 'เวลา', 'สมาชิก', 'ยอด', 'สถานะ'], d.bills.map(b => [b.id, b.time, esc(b.member || '-'), baht(b.total),
+    b.voided ? 'ยกเลิกแล้ว' : isAdmin() ? `<button class="alt" data-void="${b.id}">ยกเลิกบิล</button>` : 'สำเร็จ']))}</div>`;
+  $('#go').onclick = () => report($('#from').value, $('#to').value);
+  $('#csv').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + [['วันที่', 'จำนวนบิล', 'ยอดขาย'], ...d.daily.map(r => [r.day, r.bills, r.total])].join('\n')], { type: 'text/csv' }));
+    a.download = `sales_${from}_${to}.csv`; a.click();
+  };
+  $('#bills').onclick = async e => {
+    const id = e.target.dataset.void;
+    if (id && confirm('ยกเลิกบิลและคืนสต็อก?')) { await api(`/sales/${id}/void`, 'POST'); report(from, to); }
+  };
+}
+
+const menu = { dashboard: ['Dashboard', dashboard], sell: ['ขายสินค้า', sell], products: ['สินค้า'], categories: ['หมวดหมู่'], members: ['สมาชิก'], report: ['รายงาน', () => report()], backup: ['สำรองข้อมูล', backup] };
+function go(key) {
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.page === key));
+  (menu[key][1] || (() => crud(key)))();
+}
+// เข้าสู่ระบบ / ออกจากระบบ (ล็อกหน้าจอในเบราว์เซอร์)
+const get = (s, k) => { try { return s().getItem(k); } catch { return null; } };
+const put = (s, k, v) => { try { v === null ? s().removeItem(k) : s().setItem(k, v); } catch {} };
+const local = () => localStorage, tab = () => sessionStorage;
+const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('shop:' + t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+const passHash = async () => get(local, 'shop-pass') || sha('admin1234');
+
+function enter() {
+  $('#login').hidden = true; $('#shell').hidden = false; go('dashboard');
+}
+$('#login').onsubmit = async e => {
+  e.preventDefault();
+  if ($('#user').value.trim() !== 'admin' || await sha($('#pass').value) !== await passHash()) return toast('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
+  put(tab, 'shop-in', '1'); $('#pass').value = ''; enter();
+};
+function logout() {
+  if (!confirm('ออกจากระบบ?')) return;
+  put(tab, 'shop-in', null); location.reload();
+}
+async function changePassword(e) {
+  e.preventDefault();
+  if (await sha($('#old').value) !== await passHash()) return toast('รหัสผ่านเดิมไม่ถูกต้อง');
+  if ($('#new').value.length < 8) return toast('รหัสผ่านใหม่ต้องมีอย่างน้อย 8 ตัว');
+  put(local, 'shop-pass', await sha($('#new').value)); e.target.reset(); toast('เปลี่ยนรหัสผ่านแล้ว');
+}
+function backup() {
+  view.innerHTML = '<h1>สำรองข้อมูล</h1><div class="panel"><p>ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนี้ ควรดาวน์โหลดสำรองเป็นประจำ</p><button id="save">ดาวน์โหลดไฟล์สำรอง</button><label>กู้คืนจากไฟล์ (ข้อมูลเดิมจะถูกแทนที่)<input type="file" id="load" accept=".json"></label></div><form class="panel" id="pw"><h2>เปลี่ยนรหัสผ่าน</h2><label>รหัสเดิม<input type="password" id="old" required></label><label>รหัสใหม่ (8 ตัวขึ้นไป)<input type="password" id="new" required></label><button>เปลี่ยนรหัสผ่าน</button></form>';
+  $('#pw').onsubmit = changePassword;
+  $('#save').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(db)], { type: 'application/json' })); a.download = `backup_${thaiDay()}.json`; a.click(); };
+  $('#load').onchange = async e => {
+    let data;
+    try { data = JSON.parse(await e.target.files[0].text()); } catch {}
+    if (!['products', 'categories', 'members', 'sales'].every(k => Array.isArray(data?.[k]))) return toast('ไฟล์สำรองไม่ถูกต้อง');
+    db = data; locked = false; cart.clear(); save(); toast('กู้คืนแล้ว');
+  };
+}
+const icons = { dashboard: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', sell: 'M3 4h2l2 11h11l2-8H6M9 20h.01M17 20h.01', products: 'M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10', categories: 'M4 6h16M4 12h16M4 18h10', members: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 15-5 16 0', report: 'M4 20V10M10 20V4M16 20v-7M22 20H2', backup: 'M12 3v12M7 10l5 5 5-5M4 21h16', out: 'M10 4H5v16h5M15 8l4 4-4 4M19 12H9' };
+const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
+menu.backup[0] = 'ตั้งค่า';
+$('#nav').innerHTML = Object.entries(menu).map(([k, [t]]) => `<button data-page="${k}">${icon(k)}${t}</button>`).join('') + `<button id="out">${icon('out')}ออกจากระบบ</button>`;
+$('#nav').onclick = e => { const b = e.target.closest('button'); if (!b) return; b.id === 'out' ? logout() : go(b.dataset.page); };
+if (get(tab, 'shop-in')) enter();
+</script></body></html>
